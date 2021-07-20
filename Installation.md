@@ -23,3 +23,5 @@ and
 ```
 
 It seems like either `make.m` or the two above commands will need to be ran every time you start a new Matlab session. 
+
+Note: I also changed a few path names of references to the files in the `util/include' directory. This may have been a consequence of me mucking about with trying to compile mex before being successful with the commands above. 
