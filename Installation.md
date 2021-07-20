@@ -1,8 +1,10 @@
 # Installation was a bit of a process, so here's what I did
 
+Note: I was only able to install this on Linux, Mac resulted in errors I do not know how to resolve.
+
 ### 1. `make` Using Makefile. 
 
-This will build the majority of the C and C++ code. I was able to do this without issue
+This will build the majority of the C and C++ code. I was able to do this without issue on Linux
 
 ### 2. Setting up the Mex files
 
