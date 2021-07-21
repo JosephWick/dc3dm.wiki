@@ -53,3 +53,49 @@ After creating the .kvf files, run the following command in a shell (not Matlab)
 replacing `mesh.kvf` with the file path to the mesh KVF file. Repeat with the other two KVFs. 
 
 Once those three commands have been run, the hierarchal matrix has been constructed and compressed and is ready for use
+
+*** 
+
+## Example
+
+In `ex.m`, problem set up is mostly handled in the `setopts()` and `make_props()` methods, the output of which is passed into different functions that create the individual KVF files. Here we take a more linear approach 
+
+### General Set Up
+
+```
+do_uniform = 0;
+neighborhood = 0;
+max_len = inf;
+nthreads = 4
+dir = 'tmp/'
+strike_len = 1000;
+
+n = 1001
+x = linspace(-0.5*strike_len, 0.5*strike_len, n);
+y = linspace(-0.5*strike_len, 0.5*strike_len, n);
+
+[X Y] = meshgrid(p.x, p.y);
+
+p.b = 0.015*one;
+p.a = 0.02*one;
+% defining a circle to be velocity weakening
+circle = X.^2 + Y.^2 <= radius.^2;
+p.a = p.a-(circle*0.01);
+
+one = ones(size(X));
+p.sigma = 50*one;
+```
+
+### Creating the mesh KVF
+```
+m.mesh_write_filename = [dir 'mesh'];
+m.do_uniform = do_uniform;
+m.min_len = 0;
+m.max_len = max_len;
+m.x = x;
+m.y = y;
+m.f = one;
+m.command = 'mesh';
+m.kvf = [m.mesh_write_filename '_m'];
+dc3dm.WriteKvf(m.kvf, m, true);
+```
