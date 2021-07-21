@@ -1,1 +1,55 @@
-The end goal here is to create three `.kvf` files. One 
+The end goal here is to create three `.kvf` files: mesh, build and compress. In general, making a .kvf file is accomplished by calling the `dc3dm.WriteKvf()` function and passing into it a struct with certain parameters. 
+
+In the `ex.m` file, parameter definitions are mostly taken care of in the `set opts()` and `make_props()` methods, while a few definitions are left to the methods that actually create the `.kvf` files; `write_mesh_kvf`, `write_build_kvf`, and `write_compress_kvf`. In practice, definition can be done in any way, as long as the following parameters are present for each key value file construction. 
+
+### Mesh Key Value File
+
+This is the basic file that contains information on the fault setup. Parameters are as follows:
+* `mesh_write_filename` : filename
+* `do_uniform` : boolean for uniform/nonuniform mesh
+* `min_len` : min/max lengths are unimportant if `f` is well behaved
+* `max_len` 
+* `x` : horizontal dimension of fault
+* `y` : vertical dimension of fault
+* `f` : resolution function for each cell. In `ex.m` defined as a function of h\*
+* `command` : should be 'mesh'
+* `kvf` : in `ex.m` this is the same as `mesh_write_filename` with a '_m' suffix. 
+
+### Build Key Value File
+The build file takes the following parameters:
+* `mesh_read_filename` : same as `mesh_write_filename` from above 
+* `build_write_filename` : 
+* `depth_min` : if this is zero, then one of the boundaries will be a free surface
+* `dipdeg` : if positive and `depth_min`==0, then the north boundary will be the free surface 
+* `ewpbc` : I think a boolean for if the fault is 'periodic along-strike'
+* `svbc` : velocity boundary condition at deep boundary (ie south if `dipdeg`>0)
+* `neighborhood` : not entirely sure what this does
+* `bc_periodic_nlayers` : not sure
+* `command` : should be 'build'
+* `kvf` : same as `build_write_filename` with a '_p' suffix
+
+### Compress Key Value File
+The compress file takes the following parameters:
+* `src_disl` : vector, seems to be created as a function of plate rate in `ex.m`?
+* `rcv_trraction` : also vector, similar to above 
+* `component` : unsure 
+* `mesh_read_filename` : file of previously created mesh
+* `build_read_filename` : file of previously created build 
+* `tol` : unsure
+* `hm_write_filename` : output file 
+* `allow_overwrite` : boolean for if any existing file should be overwritten 
+* `mu` : sheer modulus
+* `nu` : poisson ratio 
+* `nthreads` : number of threads to use during compression 
+* `command` : should be 'compress'
+* `kvf` : path to file. Same as `hm_write_filename` with an added '_p' suffix. 
+
+***
+
+After creating the .kvf files, run the following command in a shell (not Matlab):
+
+```../dc3dm-main/bin/dc3dm ./tmp/mesh.kvf```
+
+replacing `mesh.kvf` with the file path to the mesh KVF file. Repeat with the other two KVFs. 
+
+Once those three commands have been run, the hierarchal matrix has been constructed and compressed and is ready for use
