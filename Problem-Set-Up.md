@@ -11,7 +11,7 @@ This is the basic file that contains information on the fault setup. Parameters 
 * `max_len` 
 * `x` : horizontal dimension of fault
 * `y` : vertical dimension of fault
-* `f` : resolution function for each cell. In `ex.m` defined as a function of h\*
+* `f` : resolution function for each cell. In `ex.m` defined as a function of h\*. This seems to be where information about the velocity weakening region is passed in
 * `command` : should be 'mesh'
 * `kvf` : in `ex.m` this is the same as `mesh_write_filename` with a '_m' suffix. 
 
