@@ -99,3 +99,23 @@ m.command = 'mesh';
 m.kvf = [m.mesh_write_filename '_m'];
 dc3dm.WriteKvf(m.kvf, m, true);
 ```
+
+***
+
+### HMMVP only set up
+
+This doesn't really apply to this repo specifically, but I'm going to put it here because it's related 
+
+You can also build h-matrices using only the hmmvp package. The process is similar but only requires one .kvf, which takes the following fields:
+
+* `command` : should be 'compress'
+* `write_hmat_filename` : filename to write to 
+* `kvf` : same as above but with a '.kvf' suffix added
+* `greens_fn` : seems like only option is 'inverse-r'
+* `err_method` : default is 'mrem-fro'
+* `tol` : error tolerance for h-matrix 
+* `eta` : y-dimension size
+* `X` : geometry of the h-matrix 
+* `order` : unsure, he used 3 in the example 
+* `delta` : unsure, he used 1e-4 in the example
+* `allow_overwrite` : boolean for if its okay to overwrite files with the same name
