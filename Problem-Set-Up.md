@@ -116,6 +116,6 @@ You can also build h-matrices using only the hmmvp package. The process is simil
 * `tol` : error tolerance for h-matrix 
 * `eta` : y-dimension size
 * `X` : geometry of the h-matrix 
-* `order` : unsure, he used 3 in the example 
+* `order` : order of the singularity, he used 3 in the example 
 * `delta` : unsure, he used 1e-4 in the example
 * `allow_overwrite` : boolean for if its okay to overwrite files with the same name
